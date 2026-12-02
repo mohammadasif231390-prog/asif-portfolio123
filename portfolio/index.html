@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mohammad Asif | B.Tech IT Student</title>
+<meta name="description" content="Portfolio of Mohammad Asif, B.Tech Information Technology student in Lucknow.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=JetBrains+Mono:wght@400;500&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* EDIT: change --a / --b to restyle the whole site */
+  --a:#6ea0ff; --b:#a78bfa; --ink:#06101f;
+  --bg:#070b17; --surface:#0f172a; --text:#e8edf8; --muted:#9aa7c4; --line:#1f2b47;
+  --head:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;
+  --body:"Public Sans","Segoe UI",system-ui,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,Consolas,monospace;
+}
+:root[data-theme="light"]{--a:#1e4fd6;--b:#6d4bd8;--ink:#fff;--bg:#f5f8fe;--surface:#fff;--text:#12203d;--muted:#55627d;--line:#d9e1ef}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font:400 1.05rem/1.65 var(--body);overflow-x:hidden}
+a{color:var(--a)}
+:focus-visible{outline:3px solid var(--a);outline-offset:3px;border-radius:4px}
+.wrap{max-width:66rem;margin:0 auto;padding:0 1.25rem}
+.grad{background:linear-gradient(90deg,var(--a),var(--b));-webkit-background-clip:text;background-clip:text;color:transparent}
+#bar{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--a),var(--b));z-index:20}
+.nav{position:sticky;top:0;z-index:10;backdrop-filter:blur(12px);background:color-mix(in srgb,var(--bg) 78%,transparent);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding-top:.7rem;padding-bottom:.7rem}
+.nav strong{font-family:var(--head);font-size:1.15rem}
+.nav ul{display:flex;gap:1.2rem;list-style:none;margin:0;padding:0;align-items:center;flex-wrap:wrap}
+.nav a{text-decoration:none;color:var(--muted);font-weight:500;font-size:.95rem;transition:color .2s}
+.nav a:hover{color:var(--a)}
+#theme{background:none;border:1px solid var(--line);color:var(--text);border-radius:99px;width:2.2rem;height:2.2rem;cursor:pointer;font-size:1rem}
+.hero{position:relative;padding:5.5rem 0 5rem;overflow:hidden}
+#net{position:absolute;inset:0;width:100%;height:100%;opacity:.55;z-index:0}
+.blob{position:absolute;border-radius:50%;filter:blur(90px);opacity:.28;z-index:0;animation:float 14s ease-in-out infinite}
+.blob.one{width:26rem;height:26rem;background:var(--a);top:-8rem;left:-6rem}
+.blob.two{width:22rem;height:22rem;background:var(--b);bottom:-8rem;right:-4rem;animation-delay:-7s}
+@keyframes float{50%{transform:translate(40px,30px) scale(1.12)}}
+.hero .wrap{position:relative;z-index:1;display:grid;gap:2.5rem;grid-template-columns:repeat(auto-fit,minmax(18rem,1fr));align-items:center}
+ .avatar{position:relative;width:9rem;height:9rem;margin:0 0 1.4rem;animation:rise .9s both}
+.avatar::before{content:"";position:absolute;inset:-5px;border-radius:50%;background:conic-gradient(var(--a),var(--b),var(--a));animation:spin 6s linear infinite}
+.avatar img{position:relative;display:block;width:100%;height:100%;border-radius:50%;object-fit:cover;border:4px solid var(--bg)}
+@keyframes spin{to{transform:rotate(360deg)}}
+.hi{font-family:var(--mono);color:var(--a);font-size:.95rem;margin:0 0 .8rem}
+.hero h1{font-family:var(--head);font-weight:800;font-size:clamp(3rem,9vw,5.8rem);line-height:.98;letter-spacing:-.035em;margin:0 0 1rem}
+.hero h1 span{display:inline-block;animation:rise .9s cubic-bezier(.2,.8,.2,1) both}
+.hero h1 span+span{animation-delay:.15s}
+@keyframes rise{from{opacity:0;transform:translateY(40px) rotate(2deg)}}
+.role{font-family:var(--head);font-weight:700;font-size:clamp(1.15rem,3vw,1.6rem);min-height:2.2rem;margin:0 0 1rem}
+.caret{display:inline-block;width:2px;height:1.2em;background:var(--a);margin-left:3px;vertical-align:-.2em;animation:blink 1s steps(2) infinite}
+@keyframes blink{50%{opacity:0}}
+.intro{max-width:34rem;color:var(--muted);margin:0 0 1.8rem}
+.btns{display:flex;gap:.75rem;flex-wrap:wrap}
+.btn{display:inline-block;padding:.85rem 1.5rem;border-radius:.7rem;font-weight:600;text-decoration:none;border:2px solid var(--a);font:600 1rem var(--body);cursor:pointer;transition:transform .2s,box-shadow .2s}
+.btn.primary{background:linear-gradient(90deg,var(--a),var(--b));border-color:transparent;color:var(--ink)}
+.btn.ghost{color:var(--a);background:transparent}
+.btn:hover{transform:translateY(-3px);box-shadow:0 10px 30px -8px var(--a)}
+.term{background:var(--surface);border:1px solid var(--line);border-radius:1rem;box-shadow:0 30px 60px -30px #000a;overflow:hidden;animation:rise 1s .4s both}
+.term .top{display:flex;gap:.4rem;padding:.7rem .9rem;border-bottom:1px solid var(--line)}
+.term .top i{width:.7rem;height:.7rem;border-radius:50%;background:var(--line)}
+.term .top i:nth-child(1){background:#ff5f57}.term .top i:nth-child(2){background:#febc2e}.term .top i:nth-child(3){background:#28c840}
+.term pre{margin:0;padding:1.1rem 1.2rem;font:400 .92rem/1.7 var(--mono);color:var(--text);min-height:12.5rem;white-space:pre-wrap}
+.k{color:var(--b)}.s{color:var(--a)}
+section{padding:4.5rem 0;border-top:1px solid var(--line)}
+h2{font-family:var(--head);font-size:clamp(2rem,5vw,2.8rem);letter-spacing:-.025em;margin:0 0 .6rem}
+.lead{color:var(--muted);margin:0 0 2.2rem;max-width:38rem}
+.rv{opacity:0;transform:translateY(28px);transition:opacity .7s,transform .7s}
+.rv.in{opacity:1;transform:none}
+.grid{display:grid;gap:1.25rem;grid-template-columns:repeat(auto-fit,minmax(18rem,1fr))}
+.card{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:1rem;padding:1.5rem;overflow:hidden;transform-style:preserve-3d;transition:transform .15s,border-color .3s;--mx:50%;--my:50%}
+.card::before{content:"";position:absolute;inset:0;background:radial-gradient(18rem circle at var(--mx) var(--my),color-mix(in srgb,var(--a) 22%,transparent),transparent 60%);opacity:0;transition:opacity .3s;pointer-events:none}
+.card:hover{border-color:var(--a)}.card:hover::before{opacity:1}
+.card .n{font-family:var(--mono);font-size:.8rem;color:var(--muted)}
+.card h3{font-family:var(--head);font-size:1.3rem;margin:.2rem 0 .6rem}
+dl{margin:0}dt{font-weight:600;font-size:.88rem;color:var(--a);margin-top:.7rem}dd{margin:0;color:var(--muted);font-size:.97rem}
+.tags{display:flex;flex-wrap:wrap;gap:.5rem;margin:.3rem 0 .6rem;padding:0;list-style:none}
+.tags li{border:1px solid var(--line);background:color-mix(in srgb,var(--a) 10%,transparent);color:var(--text);border-radius:99px;padding:.25rem .85rem;font-size:.88rem;font-weight:500;transition:transform .2s,border-color .2s}
+.tags li:hover{transform:translateY(-3px) scale(1.05);border-color:var(--a)}
+.rv .tags li{opacity:0;transform:scale(.8)}
+.rv.in .tags li{opacity:1;transform:none;transition:opacity .5s calc(var(--i)*70ms),transform .5s calc(var(--i)*70ms)}
+.links{display:flex;gap:1.2rem;margin-top:1.1rem;font-weight:600;font-size:.93rem}
+.ph{background:color-mix(in srgb,var(--a) 16%,transparent);padding:0 .3rem;border-radius:.25rem}
+.two{display:grid;gap:3rem;grid-template-columns:repeat(auto-fit,minmax(18rem,1fr))}
+.two h3{font-family:var(--head);font-size:1.1rem;margin:1.4rem 0 .2rem}.two h3:first-child{margin-top:0}
+.tl{list-style:none;margin:0;padding:0 0 0 1.6rem;border-left:2px solid var(--line);position:relative}
+.tl li{position:relative;padding:0 0 1.8rem}
+.tl li::before{content:"";position:absolute;left:-2.15rem;top:.45rem;width:.9rem;height:.9rem;border-radius:50%;background:var(--bg);border:3px solid var(--a)}
+.tl li:first-child::before{background:var(--a);animation:pulse 2s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--a) 60%,transparent)}100%{box-shadow:0 0 0 14px transparent}}
+.tl b{display:block;font-family:var(--head);font-size:1.1rem}.tl span{color:var(--muted);font-size:.97rem}
+form{display:grid;gap:1rem;max-width:32rem}
+label{font-weight:600;font-size:.95rem;display:grid;gap:.3rem}
+input,textarea{font:inherit;color:var(--text);background:var(--surface);border:1px solid var(--line);border-radius:.7rem;padding:.75rem .95rem;width:100%;transition:border-color .2s,box-shadow .2s}
+input:focus,textarea:focus{outline:none;border-color:var(--a);box-shadow:0 0 0 4px color-mix(in srgb,var(--a) 22%,transparent)}
+textarea{min-height:7rem;resize:vertical}
+#ok{display:none;background:color-mix(in srgb,var(--a) 14%,transparent);border-left:4px solid var(--a);padding:1rem 1.1rem;border-radius:.6rem;max-width:32rem;animation:rise .6s both}
+.cl{list-style:none;padding:0;margin:0 0 2rem;display:grid;gap:.4rem}
+.dbtn{background:none;border:0;padding:0;color:var(--a);font:inherit;font-weight:600;cursor:pointer}.dbtn:hover{text-decoration:underline}
+dialog#demo{width:min(70rem,96vw);height:90vh;border:1px solid var(--line);border-radius:1rem;padding:0;background:var(--surface);color:var(--text);overflow:hidden}
+dialog#demo[open]{display:flex;flex-direction:column;animation:rise .4s both}
+dialog#demo::backdrop{background:#000b;backdrop-filter:blur(4px)}
+.dh{display:flex;align-items:center;gap:1rem;padding:.7rem 1rem;border-bottom:1px solid var(--line)}
+.dh b{font-family:var(--head);flex:1}.dh a,.dh button{font:600 .9rem var(--body);color:var(--a);background:none;border:1px solid var(--line);border-radius:.5rem;padding:.35rem .8rem;cursor:pointer;text-decoration:none}
+dialog#demo iframe{flex:1;width:100%;border:0;background:#fff}
+footer{padding:2rem 0;color:var(--muted);font-size:.9rem;border-top:1px solid var(--line)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}.rv .tags li{opacity:1;transform:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div id="bar"></div>
+<header class="nav"><div class="wrap">
+  <strong>Mohammad Asif</strong>
+  <nav aria-label="Main"><ul>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#about">Skills &amp; Education</a></li>
+    <li><a href="#contact">Contact</a></li>
+    <li><button id="theme" aria-label="Switch light or dark theme">◐</button></li>
+  </ul></nav>
+</div></header>
+
+<main>
+<div class="hero">
+  <canvas id="net" aria-hidden="true"></canvas>
+  <div class="blob one"></div><div class="blob two"></div>
+  <div class="wrap">
+    <div>
+      <div class="avatar"><img src="images/profile.jpg" alt="Portrait of Mohammad Asif" width="480" height="480"></div>
+      <p class="hi">Hello, I’m</p>
+      <h1><span>Mohammad</span> <span class="grad">Asif</span></h1>
+      <p class="role"><span id="typed"></span><span class="caret"></span></p>
+      <!-- EDIT: add your target role in the intro below -->
+      <p class="intro">Second-year B.Tech IT student in Lucknow, learning C++, Java and web development, with a growing interest in cyber security. I’m an internship seeker, looking for hands-on experience.</p>
+      <div class="btns">
+        <a class="btn primary" href="#projects">View projects</a>
+        <a class="btn ghost" href="#contact">Contact me</a>
+      </div>
+    </div>
+    <div class="term" aria-hidden="true">
+      <div class="top"><i></i><i></i><i></i></div>
+      <pre id="code"></pre>
+    </div>
+  </div>
+</div>
+
+<section id="projects"><div class="wrap">
+  <h2 class="rv">Projects</h2>
+  <p class="lead rv">Small web apps built with HTML, CSS and JavaScript. Each one shows the problem, what I built, and the result.</p>
+  <div class="grid" id="grid"></div>
+</div></section>
+
+<section id="about"><div class="wrap">
+  <h2 class="rv">Skills &amp; Education</h2>
+  <p class="lead rv">A quick learner who wants to strengthen technical skills and contribute through hard work and dedication.</p>
+  <div class="two">
+    <div class="rv">
+      <h3>Programming</h3><ul class="tags"><li style="--i:0">C++</li><li style="--i:1">Java</li></ul>
+      <h3>Web</h3><ul class="tags"><li style="--i:2">HTML</li><li style="--i:3">CSS</li></ul>
+      <h3>Security</h3><ul class="tags"><li style="--i:4">Cyber Security (fundamentals)</li></ul>
+      <h3>Strengths</h3><ul class="tags"><li style="--i:5">Quick learner</li><li style="--i:6">Hardworking</li><li style="--i:7">Dedicated</li><li style="--i:8">Teamwork</li><li style="--i:9">Adaptability</li></ul>
+      <h3>Languages</h3><ul class="tags"><li style="--i:10">Hindi</li><li style="--i:11">English</li></ul>
+    </div>
+    <div class="rv">
+      <ul class="tl">
+        <li><b>B.Tech, Information Technology</b><span>SR Institute of Management and Technology, Lucknow<br>Dr. A.P.J. Abdul Kalam Technical University (AKTU), Lucknow<br>Currently 2nd year, 3rd semester</span></li>
+      </ul>
+    </div>
+  </div>
+</div></section>
+
+<section id="contact"><div class="wrap">
+  <h2 class="rv">Contact</h2>
+  <p class="lead rv">Open to internships and learning opportunities. Send a message or reach out directly.</p>
+  <ul class="cl rv">
+    <li><a href="mailto:mohammadasif780023@gmail.com">mohammadasif780023@gmail.com</a></li>
+    <li><a href="tel:+917800231390">7800231390</a></li>
+    <li><a href="https://github.com/mohammadasif231390-prog" target="_blank" rel="noopener">GitHub</a></li>
+    <li><a href="https://www.linkedin.com/in/mohammad-asif-06050a37a" target="_blank" rel="noopener">LinkedIn</a></li>
+  </ul>
+  <form id="form" class="rv" novalidate>
+    <label>Name<input name="name" required autocomplete="name"></label>
+    <label>Email<input name="email" type="email" required autocomplete="email"></label>
+    <label>Message<textarea name="message" required></textarea></label>
+    <button class="btn primary" type="submit">Send message</button>
+  </form>
+  <p id="ok" role="status">Thanks, your message was sent. I’ll reply soon.</p>
+</div></section>
+</main>
+<dialog id="demo" aria-label="Live demo"><div class="dh"><b id="dt"></b><a id="dn" target="_blank" rel="noopener">Open in new tab</a><button type="button" id="dx">Close</button></div><iframe id="df" title="Live demo" sandbox="allow-scripts allow-same-origin allow-downloads allow-modals allow-forms"></iframe></dialog>
+<footer><div class="wrap">© <span id="yr"></span> Mohammad Asif</div></footer>
+
+<script>
+/* ===== EDIT YOUR PROJECTS HERE. demo opens the page inside this site ===== */
+var PROJECTS=[
+{title:"SweetBite Bakery Website",tools:["HTML","CSS","JavaScript"],
+ problem:"A small bakery needs an inviting online storefront where customers can browse products and plan an order.",
+ built:"A responsive landing page and menu with an add-to-cart counter, a cart drawer with totals, an about section, a newsletter form and smooth navigation.",
+ takeaway:"A framework-free site that runs by opening one file and deploys straight to GitHub Pages.",
+ demo:"projects/sweetbite-bakery.html"},
+{title:"College ID Card Studio",tools:["HTML","CSS","JavaScript","Canvas"],
+ problem:"Making a student ID card usually means a design tool or a manual template for every student.",
+ built:"A form with live preview where you enter student details, upload a photo and pick an accent color, then download the card as a PNG or print it to PDF.",
+ takeaway:"Generates a high-resolution card image in the browser, with no server or install needed.",
+ demo:"projects/id-card-studio.html"},
+{title:"Digital Calculator Pro",tools:["HTML","CSS","JavaScript"],
+ problem:"A basic calculator is not enough for students who also need scientific functions and a record of past work.",
+ built:"A responsive calculator with arithmetic, parentheses, powers, percentages, sin/cos/tan, square root, ln, log, factorial, DEG/RAD mode, keyboard support and a saved history.",
+ takeaway:"A full-featured calculator in plain HTML, CSS and JavaScript, with history kept in the browser.",
+ demo:"projects/digital-calculator.html"},
+{title:"Tic Tac Toe",tools:["HTML","CSS","JavaScript"],
+ problem:"Two players want a quick game they can play on one screen, without installing anything.",
+ built:"A two-player X and O game with win and draw detection, a highlighted winning line, round restart, new game and score reset, in a neon dark theme.",
+ takeaway:"A complete, responsive game that works offline in any modern browser.",
+ demo:"projects/tic-tac-toe.html"},
+{title:"Password Strength Checker",tools:["HTML","CSS","JavaScript","Web Crypto"],
+ problem:"Weak passwords are a common security risk, and many people do not know what makes a password strong.",
+ built:"A checker that scores a password against six rules as you type, with a strength meter, a show/hide toggle and a secure random password generator.",
+ takeaway:"Runs fully in the browser, so the password is never sent or stored. Ties in with my cyber security fundamentals.",
+ demo:"projects/password-checker.html"}
+];
+/* ==================================================================== */
+var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function esc(t){return String(t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function dm(u,t){return u?'<button type="button" class="dbtn" data-src="'+esc(u)+'" data-title="'+esc(t)+'">▶ Live demo</button>':'<span class="ph">[Add demo link]</span>'}
+function lnk(u,l){return /^https?:/.test(u)?'<a href="'+esc(u)+'" target="_blank" rel="noopener">'+l+'</a>':'<span class="ph">[Add '+l+' link]</span>'}
+document.getElementById('grid').innerHTML=PROJECTS.map(function(p,i){
+  return '<article class="card rv"><span class="n">0'+(i+1)+'</span><h3>'+esc(p.title)+'</h3><ul class="tags">'+
+  p.tools.map(function(t,j){return'<li style="--i:'+j+'">'+esc(t)+'</li>'}).join('')+'</ul><dl><dt>Problem</dt><dd>'+esc(p.problem)+
+  '</dd><dt>What I built</dt><dd>'+esc(p.built)+'</dd><dt>Takeaway</dt><dd>'+esc(p.takeaway)+'</dd></dl><div class="links">'+
+  dm(p.demo,p.title)+'</div></article>'}).join('');
+
+document.getElementById('yr').textContent=new Date().getFullYear();
+
+/* theme toggle */
+var root=document.documentElement,tb=document.getElementById('theme');
+if(matchMedia('(prefers-color-scheme: light)').matches)root.dataset.theme='light';
+tb.onclick=function(){root.dataset.theme=root.dataset.theme==='light'?'dark':'light'};
+
+/* scroll progress + reveal */
+var bar=document.getElementById('bar');
+addEventListener('scroll',function(){var h=document.documentElement;bar.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%'},{passive:true});
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.15});
+document.querySelectorAll('.rv').forEach(function(el,i){el.style.transitionDelay=(el.classList.contains('card')?(i%3)*90:0)+'ms';io.observe(el)});
+
+/* card glow + tilt */
+document.querySelectorAll('.card').forEach(function(c){
+  c.addEventListener('mousemove',function(e){var r=c.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;
+    c.style.setProperty('--mx',x+'px');c.style.setProperty('--my',y+'px');
+    if(!reduce)c.style.transform='perspective(800px) rotateX('+((y/r.height-.5)*-6)+'deg) rotateY('+((x/r.width-.5)*6)+'deg) translateY(-4px)'});
+  c.addEventListener('mouseleave',function(){c.style.transform=''});
+});
+
+/* typed roles */
+var roles=['B.Tech IT student','C++ and Java learner','Internship seeker','Cyber security beginner','Always eager to learn and grow'],ri=0,ci=0,del=false,tel=document.getElementById('typed');
+function type(){var w=roles[ri];
+  if(reduce){tel.textContent=w;return}
+  tel.textContent=w.slice(0,ci);
+  if(!del&&ci===w.length){del=true;return setTimeout(type,1500)}
+  if(del&&ci===0){del=false;ri=(ri+1)%roles.length}
+  ci+=del?-1:1;setTimeout(type,del?35:75)}
+type();
+
+/* code card */
+var lines=['<span class="k">const</span> mohammad = {','  status: <span class="s">"B.Tech IT, 2nd year"</span>,','  skills: [<span class="s">"C++"</span>, <span class="s">"Java"</span>, <span class="s">"HTML"</span>, <span class="s">"CSS"</span>],','  learning: <span class="s">"Cyber Security"</span>,','  city: <span class="s">"Lucknow"</span>,','  openTo: <span class="s">"Internships"</span>','};'],cp=document.getElementById('code'),li=0;
+function code(){cp.innerHTML=lines.slice(0,li+1).join('\n');if(++li<lines.length&&!reduce)setTimeout(code,450);else if(reduce)cp.innerHTML=lines.join('\n')}
+setTimeout(code,700);
+
+/* particle network */
+var cv=document.getElementById('net'),cx=cv.getContext('2d'),pts=[],W,H;
+function size(){W=cv.width=cv.offsetWidth;H=cv.height=cv.offsetHeight}
+size();addEventListener('resize',size);
+for(var i=0;i<55;i++)pts.push({x:Math.random()*1e3,y:Math.random()*700,vx:(Math.random()-.5)*.4,vy:(Math.random()-.5)*.4});
+function draw(){
+  cx.clearRect(0,0,W,H);
+  var col=getComputedStyle(root).getPropertyValue('--a').trim()||'#6ea0ff';
+  cx.fillStyle=cx.strokeStyle=col;
+  pts.forEach(function(p,i){
+    p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>W)p.vx*=-1;if(p.y<0||p.y>H)p.vy*=-1;
+    cx.globalAlpha=.8;cx.beginPath();cx.arc(p.x,p.y,1.8,0,7);cx.fill();
+    for(var j=i+1;j<pts.length;j++){var q=pts[j],d=Math.hypot(p.x-q.x,p.y-q.y);
+      if(d<120){cx.globalAlpha=(1-d/120)*.5;cx.beginPath();cx.moveTo(p.x,p.y);cx.lineTo(q.x,q.y);cx.stroke()}}});
+  if(!reduce)requestAnimationFrame(draw)}
+draw();
+
+/* live demo window */
+var dg=document.getElementById('demo'),df=document.getElementById('df');
+document.getElementById('grid').addEventListener('click',function(e){var b=e.target.closest('.dbtn');if(!b)return;
+  df.src=b.dataset.src;document.getElementById('dn').href=b.dataset.src;document.getElementById('dt').textContent=b.dataset.title;dg.showModal()});
+function closeDemo(){dg.close();df.src='about:blank'}
+document.getElementById('dx').onclick=closeDemo;dg.addEventListener('cancel',function(){df.src='about:blank'});
+dg.addEventListener('click',function(e){if(e.target===dg)closeDemo()});
+/* form */
+var f=document.getElementById('form'),ok=document.getElementById('ok');
+f.addEventListener('submit',function(e){e.preventDefault();
+  if(!f.checkValidity()){f.reportValidity();return}
+  /* NOTE: shows a confirmation only. To receive messages, connect Formspree and set the form action. */
+  f.style.display='none';ok.style.display='block'});
+</script>
+</body>
+</html>
